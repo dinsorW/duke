@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>DUKE</title>
+<meta name="description" content="DUKE (ดุก) ขี่ปลาดุกไปม่วน เกมล้อเลียนหนังทะเลทราย พิกเซลอาร์ตมุมเฉียงบนเว็บ เต้นหมอลำตามจังหวะเพลงเพื่อปลุกปลาดุกยักษ์ใต้ทะเลทรายแดง กระโดดเกาะหลัง ทรงตัว แล้วขี่เร็วขึ้นเรื่อย ๆ หลบผีตาโขน พญาคันคาก บั้งไฟ มุดถ้ำพญานาค สะบัดผีปอบ และลอดพญานาค จากตะวันตกดินจนข้ามคืน หนีพายุทรายไปให้ถึงโอเอซิส เล่นได้ทั้งคีย์บอร์ดและจอสัมผัส An isometric-style voxel pixel-art rhythm and giant-catfish-riding dodge game through Isan folklore, from sunset into night, in a desert.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#86245c;color:#fff4dc;font:500 16px/1.45 "Chakra Petch","Noto Sans Thai",sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+button{font:700 18px/1 "Chakra Petch","Noto Sans Thai",sans-serif;color:#fff4dc;background:#c8362f;border:3px solid #33102f;border-radius:0;box-shadow:inset 0 -5px #8c2430,0 4px #33102f;padding:0 24px;min-height:52px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#dc4a3c}button:active{transform:translateY(3px);box-shadow:inset 0 -2px #8c2430,0 1px #33102f}button:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+#ui{position:fixed;inset:0;pointer-events:none}#ui button,#stick{pointer-events:auto}
+#top{position:absolute;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.box,#msg:not(:empty),#pop,#jd:not(:empty){background:#33102f;border:3px solid #fff4dc;box-shadow:0 0 0 3px #33102f}
+#stat{width:min(280px,49vw);padding:8px 13px 11px}#hp{font-size:30px;line-height:1.1;color:#ff7a5c;letter-spacing:3px}
+.l{display:flex;justify-content:space-between;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.b{height:15px;background:#1c0a16;margin:2px 0 6px;overflow:hidden}.b i{display:block;height:100%;transform-origin:0 0}
+#st{background:#6fc0b8}#sm{background:#f0893e}#pw{background:#ffd45e;transform:scaleX(0)}#gr{background:#6fc0b8;transform:scaleX(0)}
+.sm{min-height:44px;padding:0 12px;font-size:15px;background:#1f6a74;box-shadow:inset 0 -4px #164c58,0 3px #33102f}.sm:hover{background:#2a808a}
+#score{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);padding:3px 24px 6px;border-color:#ffd45e;text-align:center;font-weight:700}#score span{display:block;font-size:17px;line-height:1.2}#sc{display:block;min-width:3.2em;font-size:60px;line-height:.95;color:#ffd45e;font-variant-numeric:tabular-nums}#score.up{background:#8c2430}
+#gain{position:absolute;left:100%;top:50%;margin:-19px 0 0 12px;padding:0 10px;background:#ffd45e;border:3px solid #33102f;color:#33102f;font-size:28px;line-height:32px;font-style:normal;white-space:nowrap}
+#msg{position:absolute;left:50%;top:max(16%,124px);transform:translateX(-50%);width:max-content;max-width:88vw;padding:4px 16px;text-align:center;font-weight:700;font-size:clamp(16px,2.2vw,21px)}
+#pop{position:absolute;left:50%;top:29%;transform:translateX(-50%);padding:2px 18px;background:#ffd45e;border-color:#33102f;box-shadow:none;color:#33102f;font-weight:700;font-size:24px;white-space:nowrap}
+#leg{position:absolute;right:max(14px,env(safe-area-inset-right));top:76px;width:min(300px,60vw);padding:8px 14px 10px;border-color:#ffd45e}#leg b{display:block;font-size:24px;line-height:1.25;color:#ffd45e}#leg span{display:block;font-size:15px;line-height:1.4}#leg i{display:block;margin-top:4px;font-style:normal;font-weight:700;color:#8fd8cf}
+#bal{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);width:min(400px,80vw);padding:14px}#bar{position:relative;height:18px;margin-bottom:10px;background:linear-gradient(90deg,#c8362f 0 14%,#7a2436 14% 28%,#4aa39d 28% 72%,#7a2436 72% 86%,#c8362f 86%)}#bar b{position:absolute;top:-6px;width:9px;height:30px;margin-left:-4px;left:50%;background:#fff4dc;border:2px solid #33102f}
+#dance{position:absolute;left:50%;bottom:5%;width:min(540px,92vw);transform:translateX(-50%)}#dance:has(~#touch:not([hidden])){bottom:128px}
+#lane{position:relative;height:72px;overflow:hidden}#lane b,#hitr{position:absolute;left:20%;top:8px;width:50px;height:50px;margin-left:-25px}#lane b{display:grid;place-items:center;font-size:30px;line-height:1;border:3px solid #1c0a16;background:#c8362f}#hitr{border:4px solid #fff4dc;outline:3px solid transparent}#hitr.on{background:#fff4dc55;outline-color:#ffd45e}
+#lane .d1,[data-d="1"]{background:#a8690c!important}#lane .d2,[data-d="2"]{background:#1f6a74!important}#lane .d3,[data-d="3"]{background:#557a34!important}#lane .x{opacity:.3}
+#jd{width:max-content;margin:0 auto 10px;padding:0 16px;font-weight:700;font-size:23px;line-height:38px}#jd.top{color:#ffd45e}#jd.bad{color:#ffa08a}#dance .b{margin:9px 0 0;border:3px solid #33102f;height:16px}
+#touch{position:absolute;inset:0}#dpad{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:9px}#dpad button{width:min(80px,21vw);height:84px;font-size:33px;padding:0;touch-action:none}
+#stick{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:124px;height:124px;background:#33102f88;border:3px solid #fff4dc;touch-action:none}#stick i{position:absolute;left:33px;top:33px;width:52px;height:52px;background:#fff4dc;border:3px solid #33102f}
+#bA,#bJ{position:absolute;padding:0;touch-action:none}#bJ{width:98px;height:88px;right:max(18px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom))}#bA{width:74px;height:70px;right:126px;bottom:max(24px,env(safe-area-inset-bottom));background:#1f6a74;box-shadow:inset 0 -5px #164c58,0 4px #33102f}
+#bD{position:absolute;padding:0;touch-action:none;width:74px;height:54px;min-height:0;right:126px;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 80px);background:#7a4a1a;box-shadow:inset 0 -5px #56300e,0 4px #33102f}
+#ov{position:fixed;inset:0;display:flex;align-items:center;padding:max(18px,3vh) max(18px,5vw);overflow:auto;touch-action:auto}
+#card{width:min(400px,100%);padding:20px 22px 18px}#card h1{font-weight:700;font-size:38px;line-height:1.15}#card h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#card h2{font-weight:700;font-size:23px;line-height:1.3;color:#ffd45e;margin-bottom:6px}#card p{margin-bottom:12px}
+#keys{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:15px;margin-bottom:16px}#keys dt{font-weight:700;color:#8fd8cf}#row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#card #cr{margin:14px 0 0;font-size:14px;color:#f0c9a8}
+#card.res h2{font-size:clamp(48px,13vw,64px);line-height:1;margin:4px 0 8px}#card.res h2 small{display:block;font-size:21px;line-height:1.5}#card.res h1{font-size:28px}#card.res p{font-size:17px}
+@media(max-aspect-ratio:115/100){#ov{align-items:flex-end}#card{width:min(480px,100%);margin:0 auto}}
+#ui:has(#dance:not([hidden])) #msg{top:4%}
+@media(max-width:900px){#gain{left:50%;top:100%;transform:translateX(-50%);margin:6px 0 0}}
+@media(max-width:560px){#score{left:max(14px,env(safe-area-inset-left));transform:none;width:49vw;padding:2px 8px 4px}#score span{font-size:15px}#sc{font-size:42px;min-width:0}#stat{margin-top:86px;padding:5px 10px 8px}#hp{font-size:25px}.l{font-size:14.5px}.b{height:12px}#gain{left:100%;top:54px;transform:none;margin:0 0 0 10px;font-size:24px;line-height:27px}#msg{top:auto;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 150px)}#dance:not([hidden])~#msg,#ui:has(#dance:not([hidden])) #msg{top:86px;bottom:auto}#pop{top:38%}#leg{left:calc(49vw + 24px);right:12px;width:auto;top:100px;padding:4px 9px 7px}#leg b{font-size:19px}#leg span{font-size:13px;line-height:1.35}#leg i{font-size:14px;line-height:1.3}#bal{bottom:32%}}
+@media(max-height:480px){#card{padding:10px 16px}#card p{margin-bottom:6px;font-size:14px}#keys{font-size:13px;margin-bottom:8px}#card #cr{margin-top:8px}#msg{top:84px}#pop{top:33%}#sc{font-size:42px}#score span{font-size:13px}#hp{font-size:22px}.l{font-size:14px}.b{height:10px;margin-bottom:3px}#stat{width:min(230px,34vw);padding:4px 10px 6px}button{min-height:44px}}
+/* phones: no solid panels over the picture, just outlined text, thin bars and see-through controls */
+@media(max-width:560px),(max-height:480px){
+#ui{--o:0 0 3px #1c0a16,1px 1px 0 #1c0a16,-1px -1px 0 #1c0a16,1px -1px 0 #1c0a16,-1px 1px 0 #1c0a16,0 2px 0 #1c0a16}
+#score,#score.up{left:max(12px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));transform:none;width:auto;padding:0;background:none;border:0;box-shadow:none;text-align:left}#score span{display:none}#sc{font-size:42px;line-height:1;min-width:0;text-shadow:var(--o)}#score.up #sc{color:#fff}
+#gain{left:100%;top:6px;transform:none;margin:0 0 0 8px;padding:0 6px;border-width:2px;font-size:17px;line-height:22px}
+#stat{width:148px;margin-top:44px;padding:0;background:none;border:0;box-shadow:none;display:grid;grid-template-columns:auto 1fr;gap:3px 6px;align-items:center;text-shadow:var(--o)}#hp{grid-column:1/3;font-size:19px;line-height:1;letter-spacing:2px}#stat .l{font-size:12px;line-height:1.1}#stat .b{height:7px;margin:0;outline:1px solid #1c0a16}#stat .l.v{display:none}#stat .l.w{grid-column:1/3;justify-content:flex-start;gap:10px}
+#top .sm{width:42px;height:42px;min-height:0;padding:0;font-size:0;opacity:.72;border-width:2px;box-shadow:none}#top .sm::before{font-size:19px;line-height:1}#mute::before{content:'♪'}#mute.off{text-decoration:none;background:#5a3a4a}#mute.off::before{content:'♪';opacity:.35}#pz::before{content:'II';font-weight:700}
+#leg{left:50%;right:auto;top:max(130px,calc(env(safe-area-inset-top) + 122px));bottom:auto;transform:translateX(-50%);width:max-content;max-width:92vw;padding:2px 10px;border-width:2px;box-shadow:none;background:#33102fc4;text-align:center}#leg b{display:inline;font-size:16px;margin-right:8px}#leg span{display:none}#leg i{display:inline;margin:0;font-size:14px}
+#msg:not(:empty){padding:1px 10px;border-width:2px;box-shadow:none;background:#33102fc4;font-size:14px}#pop{top:27%;padding:0 10px;border-width:2px;font-size:18px}
+#stick{width:106px;height:106px;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));background:#33102f38;border:2px solid #fff4dc80}#stick i{left:29px;top:29px;width:44px;height:44px;opacity:.7}
+#bJ,#bA,#bD{opacity:.74;font-size:15px;border-width:2px}#bJ{width:80px;height:72px;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom))}#bA{width:60px;height:56px;right:calc(max(14px,env(safe-area-inset-right)) + 88px);bottom:max(18px,env(safe-area-inset-bottom))}#bD{width:60px;height:50px;right:calc(max(14px,env(safe-area-inset-right)) + 88px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 63px)}
+#bal{width:min(260px,70vw);padding:9px 10px 7px;border-width:2px;box-shadow:none;background:#33102fc4}#bal .l{display:none}#bar{height:14px;margin-bottom:7px}#bar b{height:24px;top:-5px}#bal .b{height:7px;margin:0}
+#dance .b{height:9px;margin-top:7px}#jd{font-size:18px;line-height:28px;padding:0 10px;margin-bottom:6px;border-width:2px;box-shadow:none}
+}
+@media(max-width:560px){#msg,#ui:has(#leg:not([hidden])) #msg{top:auto;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 126px)}#bal{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 160px)}}
+@media(max-height:480px){#ov{padding:8px max(8px,env(safe-area-inset-left))}#card{width:min(37vw,400px);padding:8px 12px}#card p,#card.res p{font-size:12.5px;line-height:1.35}#card h2{font-size:19px}#card.res h2{font-size:40px}#keys{font-size:12px;gap:1px 10px}#card #cr{font-size:12px}#leg{top:8px}#msg{top:auto;bottom:10px}#ui:has(#dance:not([hidden])) #msg{top:8px;bottom:auto}#pop{top:20%}#bal{bottom:52px}#lane{height:62px}#lane b,#hitr{top:3px}#dance:has(~#touch:not([hidden])){bottom:86px}#dpad button{height:62px}#dpad{bottom:10px}}
+.tch #bar{background:linear-gradient(90deg,#c8362f 0 9%,#7a2436 9% 21%,#4aa39d 21% 79%,#7a2436 79% 91%,#c8362f 91%)}
+#bJ.hot{opacity:1;background:#ffd45e;color:#33102f;box-shadow:inset 0 -5px #d69a2c,0 0 0 5px #fff4dc;font-size:22px;animation:hot .4s steps(2) infinite}@keyframes hot{50%{transform:translateY(-6px)}}
+body.show #msg{top:auto;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 12px)}body.show #pop{top:12%}
+/* the title is a book cover: the start button is its round badge, everything else is print on sand */
+#cov{position:fixed;left:0;top:0;image-rendering:pixelated;pointer-events:none}#cov[hidden]{display:none}#lead,#how{display:none}
+.cov #ov{display:block;padding:0;overflow:hidden}
+.cov #lead{display:block;position:absolute;left:16px;right:16px;bottom:max(52px,calc(env(safe-area-inset-bottom) + 44px));text-align:center;font-weight:700;font-size:clamp(19px,5.4vw,30px);line-height:1.25;color:#1c0c1a;text-shadow:none}
+.cov #how{display:block;position:absolute;right:12px;bottom:max(8px,env(safe-area-inset-bottom));min-height:44px;padding:0 12px;background:none;border:0;box-shadow:none;color:#fff4dc;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-shadow:none}
+.cov #card{position:static;background:none;border:0;box-shadow:none;padding:0;width:auto;margin:0}.cov #h2{display:none}
+.cov #go{position:absolute;right:max(10px,4vw);top:57.5%;width:min(27vw,128px);height:min(27vw,128px);word-break:keep-all;padding:0;text-align:center;border:0;border-radius:50%;background:#0d0712;color:#ffd45e;box-shadow:none;font-size:19px;line-height:1.2;white-space:normal}.cov #go:hover,.cov #go:focus-visible{background:#ffd45e;color:#0d0712}
+.cov #cr{position:absolute;left:16px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));margin:0!important;color:#ffe9cf!important;font-size:14px}
+.cov #best{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-top));text-align:center;color:#ffd45e}
+.cov #go span{display:block}.cov.help #go span{display:inline}
+.cov #tx,.cov #keys{display:none}
+.cov.help #card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 28px));max-height:calc(100% - 20px);overflow:auto;padding:18px 20px;background:#2f0f2d;border:3px solid #fff4dc;z-index:2}.cov.help #tx{display:block}.cov.help #keys{display:grid}.cov.help #h2{display:block}.cov.help #cr,.cov.help #best{display:none}.cov.help #go{position:static;width:auto;height:auto;border-radius:0;padding:10px 24px;background:#c8362f;color:#fff4dc}.cov.help #how{z-index:3}
+@media(min-aspect-ratio:95/100){.cov #go{top:auto;bottom:max(14px,4vh);right:max(16px,4vw);width:clamp(96px,21vh,150px);height:clamp(96px,21vh,150px);font-size:clamp(17px,3vh,23px)}.cov #how{right:auto;left:8px;bottom:max(30px,5vh)}.cov #cr{left:20px;bottom:max(12px,2.4vh)}.cov #lead{bottom:max(14px,3.4vh);font-size:clamp(17px,3.6vh,30px);left:200px;right:200px}}
+#lane.box{background-image:repeating-linear-gradient(90deg,#fff4dc88 0 2px,transparent 2px 25%,#fff4dc2e 25% calc(25% + 2px),transparent calc(25% + 2px) 50%,#fff4dc2e 50% calc(50% + 2px),transparent calc(50% + 2px) 75%,#fff4dc2e 75% calc(75% + 2px),transparent calc(75% + 2px) 100%);background-repeat:repeat-x;background-size:var(--bar,510px) 100%}
+</style></head><body>
+<canvas id="c" aria-label="ฉากเกมทะเลทรายพิกเซล"></canvas>
+<div id="ui" hidden>
+ <div id="top"><div id="stat" class="box"><div id="hp" aria-label="แรงเกาะ"></div><div class="l"><span>แรงพุ่ง</span></div><div class="b"><i id="st"></i></div><div class="l"><span>พายุตามหลัง</span></div><div class="b"><i id="sm"></i></div><div class="l v"><span>ความเร็ว</span><b id="sp"></b></div><div class="l w"><span id="gt"></span><span id="ds"></span></div></div>
+ <div style="display:flex;gap:8px"><button class="sm" id="mute">ปิดเสียง</button><button class="sm" id="pz">พัก</button></div></div>
+ <div id="score" class="box"><span>คะแนน</span><b id="sc">0</b><i id="gain" hidden></i></div><div id="msg"></div><div id="pop" hidden></div><div id="leg" class="box" hidden></div>
+ <div id="bal" class="box" hidden><div id="bar"><b id="nd"></b></div><div class="b"><i id="gr"></i></div><div class="l"><span>ทรงตัวให้อยู่ในช่วงสีฟ้า</span></div></div>
+ <div id="dance" hidden><div id="jd"></div><div id="lane" class="box"><i id="hitr"></i></div><div class="b"><i id="pw"></i></div></div>
+ <div id="touch" hidden><div id="dpad" hidden><button data-d="0" aria-label="ซ้าย">←</button><button data-d="1" aria-label="ขึ้น">↑</button><button data-d="3" aria-label="ลง">↓</button><button data-d="2" aria-label="ขวา">→</button></div><div id="stick"><i></i></div><button id="bD" hidden>มุด</button><button id="bA">วิ่ง</button><button id="bJ">กระโดด</button></div>
+</div>
+<canvas id="cov"></canvas><div id="ov"><p id="lead">ผู้ใดครองปลาดุก ผู้นั้นครองทะเลทราย</p><button id="how" aria-expanded="false" aria-controls="card">วิธีเล่น</button><div id="card" class="box"><h1 id="h1" class="sr">DUKE</h1><h2 id="h2">DUKE ภาคหนึ่ง</h2>
+<p id="tx">เต้นหมอลำปลุกปลาดุกยักษ์ใต้ทราย กระโดดเกาะหลัง แล้วขี่ฝ่าตำนานอีสาน ข้ามคืนหนีพายุไปให้ถึงโอเอซิส</p>
+<dl id="keys"><dt>W A S D</dt><dd>เดิน เต้น เลี้ยว ทรงตัว</dd><dt>Space</dt><dd>กระโดด เกาะ ข้ามหินเตี้ย</dd><dt>Shift</dt><dd>วิ่งเร็ว พุ่ง</dd><dt>Q / E</dt><dd>พุ่งหลบซ้าย ขวา</dd><dt>S</dt><dd>มุดลอดคานหินในถ้ำ</dd></dl>
+<div id="row"><button id="go" disabled>กำลังโหลด…</button><span id="best"></span></div><p id="cr"></p></div></div>
+<script>document.body.classList.add("cov");addEventListener('error',()=>{const g=document.getElementById('go');if(g.disabled)g.textContent='โหลดไม่สำเร็จ'},true)</script>
+<script type="module" src="js/main.js"></script>
+</body></html>
